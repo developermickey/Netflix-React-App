@@ -1,9 +1,33 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { genres } from "../utils/genres";
+import { FaLongArrowAltUp } from "react-icons/fa";
+import { FaLongArrowAltDown } from "react-icons/fa";
 
-const WatchList = ({ watchlist, removeFromWatchlist }) => {
+
+
+
+const WatchList = ({ watchlist, removeFromWatchlist, setWatchlist }) => {
   const [searchTerm, setSearchTerm] = useState("");
+
+  // sorting watchlist by ratings in descending order using function
+
+  function descending(watchlist) {
+    const sorted = watchlist.sort((a, b) => b.vote_average - a.vote_average);
+    setWatchlist([...sorted]);
+  }
+
+  function ascending(watchlist) {
+    const sorted = watchlist.sort((a, b) => a.vote_average - b.vote_average);
+    setWatchlist([...sorted]);
+  }
+
+
+  // popularity sorting function
+  function popDescending(watchlist) {
+    const sorted = watchlist.sort((a, b) => b.popularity - a.popularity);
+    setWatchlist([...sorted]);
+  }
 
   return (
     <div className="container mx-auto text-gray-900 py-16 px-4 mt-10">
@@ -45,8 +69,11 @@ const WatchList = ({ watchlist, removeFromWatchlist }) => {
             <tr>
               <th className="py-3 px-6 text-left">Poster</th>
               <th className="py-3 px-6 text-left">Title</th>
-              <th className="py-3 px-6 text-left">Ratings</th>
-              <th className="py-3 px-6 text-left">Popularity</th>
+              <th className="py-3 px-6 text-left flex items-center gap-1">
+                <span ><FaLongArrowAltUp onClick={() => ascending(watchlist)} /></span>
+                Ratings
+                <span><FaLongArrowAltDown onClick={() => descending(watchlist)} /></span> </th>
+              <th onClick={() => popDescending(watchlist)} className="py-3 px-6 text-left">Popularity</th>
               <th className="py-3 px-6 text-left">Year</th>
               <th className="py-3 px-6 text-left">Genre</th>
               <th className="py-3 px-6 text-center">Actions</th>

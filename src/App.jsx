@@ -11,8 +11,8 @@ const App = () => {
 
   const addToWatchlist = (movie) => {
 
-   // Avoid duplicates
-   if (watchlist.find((m) => m.id === movie.id)) return;
+    // Avoid duplicates
+    if (watchlist.find((m) => m.id === movie.id)) return;
     setWatchlist([...watchlist, movie]);
     localStorage.setItem("watchlist", JSON.stringify([...watchlist, movie]));
   }
@@ -41,7 +41,7 @@ const App = () => {
         <Header />
         <Routes>
           <Route path="/" element={<Home addToWatchlist={addToWatchlist} />} />
-          <Route path="/watchlist" element={<WatchList watchlist={watchlist} removeFromWatchlist={removeFromWatchlist} />} />
+          <Route path="/watchlist" element={<WatchList watchlist={watchlist} removeFromWatchlist={removeFromWatchlist} setWatchlist={setWatchlist} />} />
         </Routes>
         <Footer />
       </BrowserRouter>
