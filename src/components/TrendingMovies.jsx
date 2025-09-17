@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import MovieCard from "./MovieCard";
 import Pagination from "./Pagination";
 
-const TrendingMovies = () => {
+const TrendingMovies = ({addToWatchlist}) => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -49,7 +49,7 @@ const TrendingMovies = () => {
 
       <div className="flex flex-wrap mx-auto gap-6">
         {movies?.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} />
+          <MovieCard key={movie.id} movie={movie} addToWatchlist={addToWatchlist} />
         ))}
       </div>
 

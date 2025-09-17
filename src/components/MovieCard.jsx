@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-const MovieCard = ({ movie }) => {
+const MovieCard = ({ movie, addToWatchlist }) => {
   const navigate = useNavigate();
 
   const imageUrl = movie.poster_path
@@ -15,11 +15,9 @@ const MovieCard = ({ movie }) => {
       </div>
     );
   }
-
   return (
     <div
       className="relative group w-[235px] cursor-pointer overflow-hidden rounded-xl  shadow-lg transform transition duration-300"
-      onClick={() => navigate(`/movie/${movie.id}`)}
     >
       {/* Poster */}
       <img
@@ -42,16 +40,12 @@ const MovieCard = ({ movie }) => {
         <div className="flex gap-2 mt-3">
           <button
             className="px-4 py-1.5 bg-red-600 text-white rounded-md text-sm font-medium hover:bg-red-700 transition"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/movie/${movie.id}`);
-            }}
           >
             ▶ Play
           </button>
           <button
             className="px-4 py-1.5 bg-white/20 text-white rounded-md text-sm font-medium hover:bg-white/30 transition"
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => addToWatchlist(movie)}
           >
             ＋ My List
           </button>
