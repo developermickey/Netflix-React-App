@@ -2,7 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { genres } from "../utils/genres";
 
-const WatchList = ({watchlist, removeFromWatchlist}) => {
+const WatchList = ({ watchlist, removeFromWatchlist }) => {
+  const [searchTerm, setSearchTerm] = useState("");
+
   return (
     <div className="container mx-auto text-gray-900 py-16 px-4 mt-10">
       <div className="mb-8 flex flex-col md:flex-row md:justify-between md:items-center">
@@ -14,29 +16,27 @@ const WatchList = ({watchlist, removeFromWatchlist}) => {
         <div className="flex items-center mb-6 space-x-4">
           <input
             type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search in Watchlist..."
             className="w-1/2 flex-grow p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-red-600"
           />
-          {/* button */}
-          <button className="px-4 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow transition">
-            Search
-          </button>
         </div>
       </div>
       {/* Empty State */}
       {watchlist.length === 0 && (
-      <div className="bg-gray-100 p-6 rounded-2xl shadow-md mb-8 text-center">
-        <p className="text-gray-600 text-lg">
-          Your watchlist is currently empty. Start adding movies to your list!
-        </p>
-        <Link
-          to="/"
-          className="inline-block mt-4 px-5 py-2 bg-red-600 hover:bg-red-700 
+        <div className="bg-gray-100 p-6 rounded-2xl shadow-md mb-8 text-center">
+          <p className="text-gray-600 text-lg">
+            Your watchlist is currently empty. Start adding movies to your list!
+          </p>
+          <Link
+            to="/"
+            className="inline-block mt-4 px-5 py-2 bg-red-600 hover:bg-red-700 
           text-white font-medium rounded-xl shadow transition"
-        >
-          Browse Movies
-        </Link>
-      </div>
+          >
+            Browse Movies
+          </Link>
+        </div>
       )}
       {/* Movie List Table */}
       <div className="overflow-x-auto rounded-2xl shadow-lg">
@@ -54,35 +54,36 @@ const WatchList = ({watchlist, removeFromWatchlist}) => {
           </thead>
           <tbody className="divide-y divide-gray-100 text-gray-800">
             {/* Example Row */}
-            {watchlist.map((movie) => {
-    
-              return (
-                 <tr key={movie.id} className="hover:bg-gray-50 transition">
-              <td className="py-4 px-6">
-                <img
-                  src={`https://image.tmdb.org/t/p/original/${movie.poster_path}`}
-                  alt={movie.title}
-                  className="w-16 h-24 object-cover rounded-md shadow"
-                />
-              </td>
-              <td className="py-4 px-6 font-medium">{movie.title}</td>
-              <td className="py-4 px-6 font-medium">{movie.vote_average}</td>
-              <td className="py-4 px-6 font-medium">{movie.popularity}</td>
-              <td className="py-4 px-6">{new Date(movie.release_date).getFullYear()}</td>
-              <td className="py-4 px-6">{genres[movie.genre_ids[0]]}</td>
-              <td className="py-4 px-6 text-center">
-                <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-600 text-white rounded-lg shadow transition">
-                  View
-                </button>
-                <button onClick={() => removeFromWatchlist(movie.id)} className="ml-3 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow transition">
-                  Remove
-                </button>
-              </td>
-            </tr>
-              )
-            })}
-           
-           
+            {watchlist.filter((movie) =>
+              movie.title.toLowerCase().includes(searchTerm.toLowerCase()))
+              .map((movie) => {
+                return (
+                  <tr key={movie.id} className="hover:bg-gray-50 transition">
+                    <td className="py-4 px-6">
+                      <img
+                        src={`https://image.tmdb.org/t/p/original/${movie.poster_path}`}
+                        alt={movie.title}
+                        className="w-16 h-24 object-cover rounded-md shadow"
+                      />
+                    </td>
+                    <td className="py-4 px-6 font-medium">{movie.title}</td>
+                    <td className="py-4 px-6 font-medium">{movie.vote_average}</td>
+                    <td className="py-4 px-6 font-medium">{movie.popularity}</td>
+                    <td className="py-4 px-6">{new Date(movie.release_date).getFullYear()}</td>
+                    <td className="py-4 px-6">{genres[movie.genre_ids[0]]}</td>
+                    <td className="py-4 px-6 text-center">
+                      <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-600 text-white rounded-lg shadow transition">
+                        View
+                      </button>
+                      <button onClick={() => removeFromWatchlist(movie.id)} className="ml-3 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow transition">
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
+
+
           </tbody>
         </table>
       </div>

@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 
 const App = () => {
   const [watchlist, setWatchlist] = useState([]);
+
   const addToWatchlist = (movie) => {
 
    // Avoid duplicates
@@ -23,12 +24,11 @@ const App = () => {
     localStorage.setItem("watchlist", JSON.stringify(updatedList));
   };
 
-  // Load watchlist from localStorage on mount
 
   useEffect(() => {
     const storedWatchlist = JSON.parse(localStorage.getItem("watchlist"));
     if (storedWatchlist) {
-      setWatchlist(storedWatchlist);
+      setWatchlist(storedWatchlist || []);
     }
   }, []);
 
