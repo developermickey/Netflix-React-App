@@ -16,6 +16,15 @@ const App = () => {
     localStorage.setItem("watchlist", JSON.stringify([...watchlist, movie]));
   }
 
+  // Delete from watchlist
+  const removeFromWatchlist = (movieId) => {
+    const updatedList = watchlist.filter((movie) => movie.id !== movieId);
+    setWatchlist(updatedList);
+    localStorage.setItem("watchlist", JSON.stringify(updatedList));
+  };
+
+  // Load watchlist from localStorage on mount
+
   useEffect(() => {
     const storedWatchlist = JSON.parse(localStorage.getItem("watchlist"));
     if (storedWatchlist) {
@@ -23,13 +32,16 @@ const App = () => {
     }
   }, []);
 
+
+
+
   return (
     <>
       <BrowserRouter>
         <Header />
         <Routes>
           <Route path="/" element={<Home addToWatchlist={addToWatchlist} />} />
-          <Route path="/watchlist" element={<WatchList watchlist={watchlist} />} />
+          <Route path="/watchlist" element={<WatchList watchlist={watchlist} removeFromWatchlist={removeFromWatchlist} />} />
         </Routes>
         <Footer />
       </BrowserRouter>

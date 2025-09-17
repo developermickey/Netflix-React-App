@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { genres } from "../utils/genres";
 
-const WatchList = ({watchlist}) => {
+const WatchList = ({watchlist, removeFromWatchlist}) => {
   return (
     <div className="container mx-auto text-gray-900 py-16 px-4 mt-10">
       <div className="mb-8 flex flex-col md:flex-row md:justify-between md:items-center">
@@ -74,7 +74,7 @@ const WatchList = ({watchlist}) => {
                 <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-600 text-white rounded-lg shadow transition">
                   View
                 </button>
-                <button className="ml-3 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow transition">
+                <button onClick={() => removeFromWatchlist(movie.id)} className="ml-3 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow transition">
                   Remove
                 </button>
               </td>
