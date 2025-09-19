@@ -9,6 +9,8 @@ import { FaLongArrowAltDown } from "react-icons/fa";
 
 const WatchList = ({ watchlist, removeFromWatchlist, setWatchlist }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [genreList, setGenreList] = useState([]);
+  const [curGenre, setCurGenre] = useState("All Genre");
 
   // sorting watchlist by ratings in descending order using function
 
@@ -29,6 +31,25 @@ const WatchList = ({ watchlist, removeFromWatchlist, setWatchlist }) => {
     setWatchlist([...sorted]);
   }
 
+  useEffect(() => {
+    let temp = watchlist.map((movie) => {
+      return genres[movie.genre_ids[0]];
+    });
+
+    const uniqueGenres = new Set(temp);
+
+    const genre = ["All Genre", ...uniqueGenres];
+
+    setGenreList(genre)
+
+  }, [watchlist]);
+
+  function handleFilter(genre) {
+    console.log(genre);
+
+    setCurGenre(genre);
+  }
+
   return (
     <div className="container mx-auto text-gray-900 py-16 px-4 mt-10">
       <div className="mb-8 flex flex-col md:flex-row md:justify-between md:items-center">
@@ -36,6 +57,13 @@ const WatchList = ({ watchlist, removeFromWatchlist, setWatchlist }) => {
         <h1 className="text-3xl font-bold tracking-tight mb-6 ">
           🎬 My WatchList
         </h1>
+        <div className="flex items-center  justify-start gap-2">
+          {
+            genreList.map((item) => (
+              <div onClick={() => handleFilter(item)} className={curGenre === item ? "bg-zinc-800 text-white px-3 py-1 rounded-md cursor-pointer" : "bg-zinc-200 text-black px-3 py-1 rounded-md cursor-pointer"}>{item}</div>
+            ))
+          }
+        </div>
         {/* search Filter */}
         <div className="flex items-center mb-6 space-x-4">
           <input
@@ -81,7 +109,13 @@ const WatchList = ({ watchlist, removeFromWatchlist, setWatchlist }) => {
           </thead>
           <tbody className="divide-y divide-gray-100 text-gray-800">
             {/* Example Row */}
-            {watchlist.filter((movie) =>
+            {watchlist.filter((movie) => {
+              if (curGenre === "All Genre") {
+                return true;
+              } else {
+                return genres[movie.genre_ids[0]] === curGenre;
+              }
+            }).filter((movie) =>
               movie.title.toLowerCase().includes(searchTerm.toLowerCase()))
               .map((movie) => {
                 return (
